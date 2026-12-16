@@ -5,11 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Relatório de Despiking</title>
-    <link
-      rel="icon"
-      type="image/x-icon"
-      href="https://cabcima.github.io/cabcima/img/logo_app.png"
-    />
+    <link rel="icon" type="image/x-icon" href="https://cabcima.github.io/cabcima/img/logo_app.png" />
     <style>
         * {
             box-sizing: border-box;
@@ -195,12 +191,6 @@
             color: #334155;
         }
 
-        .row-subtotal {
-            background-color: #e2e8f0;
-            font-weight: bold;
-            color: #1e293b;
-        }
-
         .row-cat {
             background-color: #fff;
         }
@@ -261,7 +251,7 @@
                 flex: 1;
             }
         }
-        
+
         .status-bar {
             position: fixed;
             top: 14px;
@@ -288,6 +278,78 @@
             transform: translateX(-50%) translateY(0);
             opacity: 1;
             pointer-events: auto;
+        }
+
+        /* Tema Vermelho & Branco Puro */
+        body {
+            background-color: #f3f4f6;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        .zona-btn,
+        .tab-btn.active,
+        .btn-save,
+        .subzona-header-btn.open {
+            background-color: #d32f2f !important;
+            color: #ffffff !important;
+        }
+
+        .zona-btn:active,
+        .btn-save:active {
+            background-color: #b71c1c !important;
+        }
+
+        .subzona-header-btn.open .subzona-badge {
+            background-color: #ffffff !important;
+            color: #d32f2f !important;
+        }
+
+        .kpi-box,
+        .kpi-card {
+            background-color: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            border-left: 4px solid #d32f2f !important;
+        }
+
+        .out-total-cat {
+            color: #d32f2f !important;
+        }
+
+        .op-pill {
+            background-color: #ffffff !important;
+            color: #b71c1c !important;
+            border: 1px solid #d32f2f !important;
+        }
+
+        /* Tabelas Vermelho & Branco com Alternância Suave */
+        th {
+            background-color: #d32f2f !important;
+            color: #ffffff !important;
+        }
+
+        tbody tr:nth-child(odd):not(.row-subtotal):not(.row-total-zona):not(.row-total-geral) {
+            background-color: #ffffff !important;
+        }
+
+        tbody tr:nth-child(even):not(.row-subtotal):not(.row-total-zona):not(.row-total-geral) {
+            background-color: #f9fafb !important;
+        }
+
+        .row-subtotal {
+            background-color: #bfc0c0 !important;
+            color: #b71c1c !important;
+            font-weight: bold;
+        }
+
+        .row-total-zona,
+        .row-total-geral {
+            background-color: #b71c1c !important;
+            color: #ffffff !important;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -326,21 +388,21 @@
             carregarDadosSheets();
         };
 
-       function trocaAnoDiaDataISO(v) {
+        function trocaAnoDiaDataISO(v) {
             const hoje = v.split("-");
-        //    console.log(hoje)
-         //   console.log(hoje[2] + "/" + hoje[1] + "/" + hoje[0])
+            //    console.log(hoje)
+            //   console.log(hoje[2] + "/" + hoje[1] + "/" + hoje[0])
             return hoje[2] + "/" + hoje[1] + "/" + hoje[0];
         }
 
         function trocaDiaAnoDataISO(v) {
             const hoje = v.split("/");
-         //   console.log(hoje)
-         //   console.log(hoje[2] + "-" + hoje[1] + "-" + hoje[0])
+            //   console.log(hoje)
+            //   console.log(hoje[2] + "-" + hoje[1] + "-" + hoje[0])
             return hoje[2] + "-" + hoje[1] + "-" + hoje[0];
         }
 
-       
+
         function normalizarTexto(val) {
             if (val === null || val === undefined) return "";
             return String(val).trim();
@@ -439,9 +501,9 @@
 
                 const zMin = regOp ? (Number(regOp.Tempo_Total_Minutos) || 0) : 0;
                 const zFim = regOp ? (normalizarTexto(regOp.Hora_Fim_Zona) || "--:--") : "--:--";
-                console.log("DataAlvo: "+dataAlvo+ " Troca:"+trocaAnoDiaDataISO(dataAlvo))
+                console.log("DataAlvo: " + dataAlvo + " Troca:" + trocaAnoDiaDataISO(dataAlvo))
                 const palsZona = regPaletesBD.filter(function (r) {
-    //                return limpo(r.Data).substring(0, 10) === dataAlvo && limpo(r.Zona) === limpo(zona);
+                    //                return limpo(r.Data).substring(0, 10) === dataAlvo && limpo(r.Zona) === limpo(zona);
                     return r.Data === trocaAnoDiaDataISO(dataAlvo) && limpo(r.Zona) === limpo(zona);
                 });
 
@@ -468,7 +530,7 @@
                     renderizarVistaAtual();
                 };
                 tr.innerHTML =
-                    "<td><strong>" + zona + "</strong></td>" +
+                    "<td>&nbsp;&nbsp;&nbsp;&nbsp;<strong>" + zona + "</strong></td>" +
                     '<td style="text-align: right;">' + zMin + " min</td>" +
                     '<td style="text-align: center;">' + zFim + "</td>" +
                     '<td style="text-align: center;">' + zFacil + "</td>" +
@@ -481,7 +543,7 @@
             const trGeral = document.createElement("tr");
             trGeral.className = "row-total-geral";
             trGeral.innerHTML =
-                "<td>TOTAL GERAL POR ZONA</td>" +
+                "<td>TOTAL POR ZONA</td>" +
                 '<td style="text-align: right;">' + gMin + " min</td>" +
                 '<td style="text-align: center;">--:--</td>' +
                 '<td style="text-align: center;">' + gFacil + "</td>" +
@@ -516,7 +578,7 @@
             // 1. Dados de Operadores e Tempos da Zona
             const regOp = regOperadoresBD.find(function (r) {
                 return r.Data === trocaAnoDiaDataISO(dataAlvo) && limpo(r.Zona) === zonaAlvo;
-        //        return limpo(r.Data).substring(0, 10) === dataAlvo && limpo(r.Zona) === zonaAlvo;
+                //        return limpo(r.Data).substring(0, 10) === dataAlvo && limpo(r.Zona) === zonaAlvo;
             });
 
             const zMin = regOp ? (Number(regOp.Tempo_Total_Minutos) || 0) : 0;
@@ -607,7 +669,7 @@
                     const trCat = document.createElement("tr");
                     trCat.className = "row-cat";
                     trCat.innerHTML =
-                        "<td><strong>" + item.cat + "</strong></td>" +
+                        '<td>&nbsp;&nbsp;&nbsp;&nbsp;<strong>' + item.cat + "</strong></td>" +
                         '<td style="text-align: center;">' + item.f + "</td>" +
                         '<td style="text-align: center;">' + item.m + "</td>" +
                         '<td style="text-align: center;">' + item.d + "</td>" +
@@ -632,7 +694,7 @@
             container.appendChild(wrapper);
         }
 
-         function setStatus(msg, cor) {
+        function setStatus(msg, cor) {
             const el = document.getElementById("statusMsg");
             if (!el) return;
 
